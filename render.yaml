@@ -15,6 +15,6 @@ services:
       - key: SESSION_SECRET
         generateValue: true
       - key: GAS_WEB_APP_URL
-        sync: false
+        value: ""
       - key: GAS_BRIDGE_TOKEN
-        sync: false
+        value: ""
