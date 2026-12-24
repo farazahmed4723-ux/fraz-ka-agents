@@ -1,0 +1,16 @@
+{
+  "name": "ai-by-faraz-autonomous-sales-system",
+  "version": "1.0.0",
+  "description": "AI by Faraz — Autonomous Lead Generation and Sales Management System (Google Apps Script + Zero-Cost Google Workspace Stack)",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/run-all.test.js test/server.test.js",
+    "simulate": "node scripts/run-simulation.js",
+    "bundle": "node scripts/bundle-gas.js"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "author": "Faraz Ahmed <https://www.aibyfaraz.com>"
+}
