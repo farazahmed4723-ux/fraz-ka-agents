@@ -39,11 +39,13 @@ test('Render Control Panel enforces auth, serves health/UI, and controls agents 
     const health = await healthRes.json();
     assert.equal(health.ok, true);
 
-    // 2. HTML UI served
+    // 2. HTML UI served (n8n-style JARVIS workflow canvas)
     const uiRes = await fetch(base + '/');
     assert.equal(uiRes.status, 200);
     const html = await uiRes.text();
-    assert.match(html, /AI by Faraz — Autonomous Lead/);
+    assert.match(html, /JARVIS/);
+    assert.match(html, /ATLAS/);
+    assert.match(html, /CHRONOS/);
 
     // 3. Unauthenticated API must return 401
     const unauth = await fetch(base + '/api/status');
@@ -74,6 +76,17 @@ test('Render Control Panel enforces auth, serves health/UI, and controls agents 
     assert.equal(st.ok, true);
     assert.equal(st.operatingMode, 'SIMULATION');
     assert.equal(st.tabs.length, 13);
+    assert.equal(st.roster.length, 8);
+    assert.ok(st.tabCounts['Lead Discovery'] >= 8);
+
+    // SSRF guard blocks localhost/private IPs on liveScanCompetitor
+    const ssrfRes = await fetch(base + '/api/action', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Cookie: cookie },
+      body: JSON.stringify({ action: 'liveScanCompetitor', params: { name: 'Local', url: 'http://127.0.0.1:3000' } })
+    });
+    const ssrf = await ssrfRes.json();
+    assert.equal(ssrf.ok, false);
 
     const tabRes = await fetch(base + '/api/tab?name=' + encodeURIComponent('Verified Leads'), {
       headers: { Cookie: cookie }
